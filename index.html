@@ -56,7 +56,8 @@ function addDripStep(step={}){const wrap=document.createElement("div");wrap.clas
 function startEdit(i){
  const b=beans[i];if(!b)return;editingIndex=i;
  const form=document.getElementById("beanForm");
- Object.keys(b).forEach(k=>{const el=form.elements.namedItem(k);if(el){if(k==="favorite")el.checked=b[k]===true||b[k]==="true";else el.value=b[k]??""}});
+ Object.keys(b).forEach(k=>{const el=form.elements.namedItem(k);if(el){if(k==="favorite")el.checked=b[k]===true||b[k]==="true";else if(k!=="dripSteps")el.value=b[k]??""}});
+ renderDripSteps(b.dripSteps);
  ["acid","bitter","sweet","body"].forEach(k=>document.getElementById(k+"Out").value=b[k]||3);
  document.querySelector("#add h2").textContent="コーヒーの記録を編集";
  document.querySelector("#add .section-head p").textContent="EDIT TASTING NOTE";
@@ -64,7 +65,7 @@ function startEdit(i){
  document.getElementById("cancelEdit").hidden=false;showView("add");
 }
 function resetForm(){
- editingIndex=null;const form=document.getElementById("beanForm");form.reset();
+ editingIndex=null;const form=document.getElementById("beanForm");form.reset();renderDripSteps();
  ["acid","bitter","sweet","body"].forEach(k=>document.getElementById(k+"Out").value=3);
  document.querySelector("#add h2").textContent="新しいコーヒーを記録";
  document.querySelector("#add .section-head p").textContent="ADD A BEAN & TASTING NOTE";
