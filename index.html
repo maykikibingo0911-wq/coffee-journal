@@ -32,7 +32,7 @@ const starter=[
 {name:"グアテマラ アンティグア",brand:"MORNING BREW",origin:"グアテマラ",roast:"中煎り",process:"ウォッシュド",rating:4,acid:3,bitter:3,sweet:4,body:4,memo:"チョコレートのような甘さとバランス。",date:"2026-12-11",price:1600},
 {name:"コロンビア ウイラ",brand:"FIELD NOTE COFFEE",origin:"コロンビア",roast:"中浅煎り",process:"ウォッシュド",rating:5,acid:4,bitter:2,sweet:4,body:3,memo:"柑橘系の明るい酸味。後味がきれい。",date:"2026-12-08",price:1900}
 ];
-let beans;try{beans=JSON.parse(localStorage.getItem("coffeeJournalBeans")||"null")||starter.slice()}catch(e){beans=starter.slice()}
+let beans;try{const saved=JSON.parse(localStorage.getItem("coffeeJournalBeans")||"null");beans=Array.isArray(saved)?saved:Array.isArray(saved?.beans)?saved.beans:Array.isArray(saved?.records)?saved.records:Array.isArray(saved?.items)?saved.items:starter.slice()}catch(e){beans=starter.slice()}
 const recs=[{name:"ケニア AA",origin:"ケニア",roast:"浅煎り",process:"ウォッシュド",flavor:"カシス、柑橘、黒糖",score:96,why:"華やかな酸味と甘味が特徴。フルーティーな豆に高評価を付けた記録と相性がよさそうです。"},{name:"コスタリカ ハニー",origin:"コスタリカ",roast:"中浅煎り",process:"ハニー",flavor:"はちみつ、オレンジ、ナッツ",score:92,why:"甘味とほどよい酸味のバランス型。甘さを楽しみたい日におすすめ。"},{name:"ルワンダ",origin:"ルワンダ",roast:"浅煎り",process:"ウォッシュド",flavor:"紅茶、赤い果実、花",score:88,why:"香りの華やかさを楽しめる一杯。新しい産地への挑戦です。"}];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let editingIndex=null;
