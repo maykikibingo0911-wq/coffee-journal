@@ -73,4 +73,5 @@ function deleteBean(i){if(!beans[i])return;if(!confirm("「"+beans[i].name+"」�
 document.getElementById("cancelEdit").addEventListener("click",resetForm);
 document.getElementById("beanForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),b=Object.fromEntries(f.entries());b.favorite=document.getElementById("beanForm").elements.namedItem("favorite").checked;["rating","acid","bitter","sweet","body","price"].forEach(k=>b[k]=Number(b[k]||0));if(editingIndex===null)beans.push(b);else beans[editingIndex]=b;if(!persist())return;render();const wasEdit=editingIndex!==null;resetForm();showView("beans");alert(wasEdit?"記録を更新しました！":"コーヒーの記録を保存しました！")});
 render();
-</script></body></html>
+</script><!-- deployment refresh: manual favorites -->
+</body></html>
